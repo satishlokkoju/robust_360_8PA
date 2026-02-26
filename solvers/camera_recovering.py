@@ -1,5 +1,5 @@
 from config.config import Cfg
-import levmar
+from scipy.optimize import least_squares
 import numpy as np
 from solvers.general_epipolar_constraint import EightPointAlgorithmGeneralGeometry as G8PA
 from liegroups.numpy import SE3
@@ -41,10 +41,7 @@ def residuals_error_SK(parameters, bearings_kf, bearings_frm):
     residuals_error = g8p.projected_error(
         e=e_hat, x1=bearings_kf, x2=bearings_frm)
 
-    loss = np.zeros_like(parameters)
-    loss[0] = np.sum(np.abs(residuals_error))
-
-    return loss
+    return residuals_error
 
 
 def get_cam_pose_by_opt_SK(x1, x2):
@@ -52,12 +49,13 @@ def get_cam_pose_by_opt_SK(x1, x2):
     Returns a camera pose by optimazing K and S.
     This is the robust normalized 8PA for 360-images 
     """
-    opt_k_s, p_cov, info = levmar.levmar(
-        func=residuals_error_SK,
-        p0=(1, 1),
-        y=np.zeros((2,)),
+    result = least_squares(
+        residuals_error_SK,
+        x0=np.array([1.0, 1.0]),
+        method='lm',
         args=(x1.copy(),
               x2.copy()))
+    opt_k_s = result.x
 
     s = opt_k_s[0]
     k = opt_k_s[1]
@@ -86,12 +84,13 @@ def get_cam_pose_by_GSM_const_wSK(x1, x2):
     residuals error (weithed GSM). The constant weights are computed by using residuals from the 
     robust normalized 8PA
     """
-    opt_k_s, p_cov, info = levmar.levmar(
-        func=residuals_error_SK,
-        p0=(1, 1),
-        y=np.zeros((2,)),
+    result = least_squares(
+        residuals_error_SK,
+        x0=np.array([1.0, 1.0]),
+        method='lm',
         args=(x1.copy(),
               x2.copy(),))
+    opt_k_s = result.x
 
     s = opt_k_s[0]
     k = opt_k_s[1]
@@ -117,15 +116,15 @@ def get_cam_pose_by_GSM_const_wSK(x1, x2):
     weights = norm(np.mean(residual), np.std(residual))
 
     xi = SE3.log(SE3.from_matrix(cam_hat))
-    opt_rt, p_cov, info = levmar.levmar(
-        func=residuals_error_w,
-        y=np.zeros_like(x1[0, :]),
-        p0=xi,
+    result = least_squares(
+        residuals_error_w,
+        x0=xi,
+        method='lm',
         args=(x1.copy(),
               x2.copy(),
               weights.pdf(residual)
               ))
-    cam_final = SE3.exp(opt_rt).as_matrix()
+    cam_final = SE3.exp(result.x).as_matrix()
 
     return cam_final
 
@@ -162,13 +161,13 @@ def get_cam_pose_by_GSM(x1, x2):
     """
     initial_pose = get_cam_pose_by_8pa(x1, x2)
     xi = SE3.log(SE3.from_matrix(initial_pose))
-    opt_r_t, p_cov, info = levmar.levmar(
-        func=residuals_error_GSM,
-        p0=xi,
-        y=np.zeros_like(x1[0, :]),
+    result = least_squares(
+        residuals_error_GSM,
+        x0=xi,
+        method='lm',
         args=(x1, x2))
 
-    cam_final = SE3.exp(opt_r_t).as_matrix()
+    cam_final = SE3.exp(result.x).as_matrix()
     return cam_final
 
 
@@ -186,15 +185,15 @@ def get_cam_pose_by_GSM_const_wRT(x1, x2):
     weights = norm(np.mean(residual), np.std(residual))
 
     xi = SE3.log(SE3.from_matrix(cam_hat))
-    opt_rt, p_cov, info = levmar.levmar(
-        func=residuals_error_w,
-        y=np.zeros_like(x1[0, :]),
-        p0=xi,
+    result = least_squares(
+        residuals_error_w,
+        x0=xi,
+        method='lm',
         args=(x1.copy(),
               x2.copy(),
               weights.pdf(residual)
               ))
-    cam_final = SE3.exp(opt_rt).as_matrix()
+    cam_final = SE3.exp(result.x).as_matrix()
 
     return cam_final
 

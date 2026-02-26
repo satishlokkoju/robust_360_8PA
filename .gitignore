@@ -9,4 +9,5 @@ report
 report_backup
 *.mp4
 **/data/
-*.code-workspace
+*.code-workspacedata/
+__pycache__/

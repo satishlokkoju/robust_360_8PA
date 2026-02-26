@@ -118,7 +118,7 @@ def sampling_idxs(length, max_size):
     """
     Returns a set of suffled idxs
     """
-    samples = np.linspace(0, length - 1, length).astype(np.int)
+    samples = np.linspace(0, length - 1, length).astype(int)
     if length > max_size:
         np.random.shuffle(samples)
         return samples[:max_size]

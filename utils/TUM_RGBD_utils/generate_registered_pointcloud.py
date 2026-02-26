@@ -94,10 +94,10 @@ end_header
 def plot_camera(cams, rvec, tvec, dim=(0.5, 1), vertices):
     ax = plt.gca(projection='3d')
 
-    tvec = tvec.reshape((3, 1)).astype(np.float)
-    rvec = rvec.reshape((3, 1)).astype(np.float)
+    tvec = tvec.reshape((3, 1)).astype(float)
+    rvec = rvec.reshape((3, 1)).astype(float)
 
-    rmat = cv2.Rodrigues(rvec.astype(np.float))[0]
+    rmat = cv2.Rodrigues(rvec.astype(float))[0]
 
     if (len(oc) == 0):
         oc = c

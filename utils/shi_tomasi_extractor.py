@@ -24,7 +24,7 @@ class Shi_Tomasi_Extractor():
                                                  mask=mask,
                                                  **self.feature_params)
         return [
-            cv2.KeyPoint(x=f[0][0], y=f[0][1], _size=20)
+            cv2.KeyPoint(x=f[0][0], y=f[0][1], size=20)
             for f in feature_points
         ]
 

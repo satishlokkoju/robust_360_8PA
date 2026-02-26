@@ -70,7 +70,7 @@ class Sphere(Camera):
         u = np.linspace(0, w - 1, w).astype(int)
         v = np.linspace(0, h - 1, h).astype(int)
         uu, vv = np.meshgrid(u, v)
-        self.deaful_pixel = np.vstack((uu.flatten(), vv.flatten(), np.ones((w * h,)))).astype(np.int)
+        self.deaful_pixel = np.vstack((uu.flatten(), vv.flatten(), np.ones((w * h,)))).astype(int)
         self.default_spherical = self.camera_equirectangular.Kinv.dot(self.deaful_pixel)
         self.default_bearings = self.camera_equirectangular.sphere2bearing(self.default_spherical)
 
@@ -197,14 +197,14 @@ class Sphere(Camera):
         pcl = np.hstack([x.reshape(-1, 1), y.reshape(-1, 1), z.reshape(-1, 1)])
 
         if len(image.shape) > 2:
-            color = image.reshape((-1, 3)).astype(np.float) / 255.0
+            color = image.reshape((-1, 3)).astype(float) / 255.0
         else:
-            color = image.reshape((-1, 1)).astype(np.float) / 255.0
+            color = image.reshape((-1, 1)).astype(float) / 255.0
             color = np.concatenate([color, color, color], axis=1)
 
         return pcl, color
 
-    def equirectangular2unified_model(self, image, unified_model, format=np.float, rearView=False):
+    def equirectangular2unified_model(self, image, unified_model, format=float, rearView=False):
         """
         Maps an equirectangular image described by a sphere projection into a fish-eye image by The Unified Model
         :param image: equirectangular image, image.shape == self.get_shape()
@@ -231,7 +231,7 @@ class Sphere(Camera):
         pcl[:, 2] += unified_model.eps_vector(len(pcl[:, 2]))
         # plot_color_plc(pcl, RBG_color)
 
-        if format is np.float:
+        if format is float:
             if rearView:
                 return np.fliplr(unified_model.camera_pinhole.colorpcl2rgbmap(pcl.T, color.T, format=format))
             return unified_model.camera_pinhole.colorpcl2rgbmap(pcl.T, color.T, format=format)
@@ -256,11 +256,11 @@ class Sphere(Camera):
         if shape is None:
             shape = self.shape
 
-        phi = np.linspace(0, shape[0] - 1, shape[0]).astype(np.int)
-        theta = np.linspace(0, shape[1] - 1, shape[1]).astype(np.int)
+        phi = np.linspace(0, shape[0] - 1, shape[0]).astype(int)
+        theta = np.linspace(0, shape[1] - 1, shape[1]).astype(int)
         tilde_theta, tilde_phi = np.meshgrid(theta, phi)
 
-        return np.hstack([tilde_theta.reshape(-1, 1), tilde_phi.reshape(-1, 1)]).astype(np.int)
+        return np.hstack([tilde_theta.reshape(-1, 1), tilde_phi.reshape(-1, 1)]).astype(int)
 
     def vector_grid(self, grid):
         tilde_theta = grid[0]

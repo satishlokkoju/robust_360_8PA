@@ -23,6 +23,9 @@ class Equi2PCL:
 
     def get_pcl(self, color_map, depth_map, scaler=1):
         h, w = get_shape(color_map)
+        # Handle imageio v3 returning (H, W, 1) for single-channel TIFF
+        if len(depth_map.shape) == 3 and depth_map.shape[2] == 1:
+            depth_map = depth_map[:, :, 0]
         assert (h, w) == depth_map.shape, "color frame must be == to depth map"
         color_pixels = self.cam.get_color_array(color_map=color_map) / 255
         mask = depth_map.flatten() > 0

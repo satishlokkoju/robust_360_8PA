@@ -143,15 +143,15 @@ def get_gradient_vetors(image,
             image_gradient[:, :, 3] = mag > threshold * np.max(mag)
             return image_gradient
 
-    if mode is 1:
+    if mode == 1:
         return sobelx
-    elif mode is 2:
+    elif mode == 2:
         return sobely
-    elif mode is 3:
+    elif mode == 3:
         return mag
-    elif mode is 123:
+    elif mode == 123:
         return sobelx, sobely, mag
-    elif mode is 12:
+    elif mode == 12:
         return sobelx, sobely
 
     return sobelx, sobely, mag, mag > threshold * np.max(mag)
@@ -164,23 +164,23 @@ def get_gradient_pixels(image_grad):
 def get_combined_image(image_i, image_ipp, type="gradient"):
     assert image_i.shape == image_ipp.shape
     combined_image = -1
-    if type is "gradient":
+    if type == "gradient":
         combined_image = np.zeros((image_ipp.shape[0], image_ipp.shape[1], 3))
         image_i = cv2.cvtColor(image_i, cv2.COLOR_BGR2GRAY)
         image_ipp = cv2.cvtColor(image_ipp, cv2.COLOR_BGR2GRAY)
         combined_image[:, :, 0] = get_max_gradients(image_i)
         combined_image[:, :, 1] = get_max_gradients(image_ipp)
 
-    if type is "gray_residual":
-        if image_ipp.shape[2] is 3:
+    if type == "gray_residual":
+        if image_ipp.shape[2] == 3:
             image_i = cv2.cvtColor(image_i, cv2.COLOR_BGR2GRAY)
             image_ipp = cv2.cvtColor(image_ipp, cv2.COLOR_BGR2GRAY)
         combined_image = image_i - image_ipp
 
-    if type is "color_residual":
+    if type == "color_residual":
         combined_image = image_i - image_ipp
 
-    if type is "adding":
+    if type == "adding":
         combined_image = image_i + image_ipp
 
     return combined_image
@@ -263,7 +263,7 @@ def get_mask_map_by_close_zero_pixels(image):
     '''
     Returns a mask mao given an image sample. This mask mask-in all pixles values greater than zero
     '''
-    passd
+    pass
 
 
 def get_mask_map_by_res_loc(shape, res, loc):
@@ -422,12 +422,12 @@ def show_images(images,
         if show:
             cv2.namedWindow(winname)
 
-            if display_mode is 0:
+            if display_mode == 0:
                 cv2.moveWindow(winname, int(40 + 00.5 * w * idx),
                                int(30 + 0.5 * h * idx))
-            if display_mode is 1:
+            if display_mode == 1:
                 cv2.moveWindow(winname, int(40 + w * idx), int(30))
-            if display_mode is 2:
+            if display_mode == 2:
                 cv2.moveWindow(winname, int(40), int(30 + h * idx))
 
         if show:

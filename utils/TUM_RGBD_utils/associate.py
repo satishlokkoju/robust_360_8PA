@@ -90,7 +90,7 @@ def read_file_association(filename):
     lines = data.replace(",", " ").replace("\t", " ").split("\n")
     list = [[v.strip() for v in line.split(" ") if v.strip() != ""]
             for line in lines if len(line) > 0 and line[0] != "#"]
-    return np.array(list).astype(np.float)
+    return np.array(list).astype(float)
 
 
 def associate(first_list, second_list, offset, max_difference):

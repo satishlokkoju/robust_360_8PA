@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ! Dataset directories
-DIR_DATASETS=/HD/datasets
+DIR_DATASETS=/media/satish/DATA/Development/workspace/projects/GroundedVision/opensource/robust_360_8PA/data
 # NAS=/run/user/1000/gvfs/sftp:host=127.0.0.1,port=8002/NFS/kike/
 # echo "NAS:$NAS"
 

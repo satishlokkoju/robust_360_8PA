@@ -43,7 +43,7 @@ class RANSAC_8PA:
 
     def run(self, bearings_1, bearings_2):
         assert bearings_1.shape == bearings_2.shape
-        assert bearings_1.shape[0] is 3
+        assert bearings_1.shape[0] == 3
         self.num_samples = bearings_1.shape[1]
 
         random_state = np.random.RandomState(1000)

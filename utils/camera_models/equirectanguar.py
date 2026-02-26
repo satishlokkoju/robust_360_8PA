@@ -230,12 +230,12 @@ class Equirectangular(Camera):
 
         pts_3D, mask = self.depthmap2pcl(depthmap, scaler=scaler, return_msk=True)
 
-        if len(colormap.shape) == 3 and format is 'rgb':
+        if len(colormap.shape) == 3 and format == 'rgb':
             color = np.zeros((3, len(pts_3D[:, 0])))
             color[0, :] = colormap[:, :, 2].reshape((1, -1))[0, mask]
             color[1, :] = colormap[:, :, 1].reshape((1, -1))[0, mask]
             color[2, :] = colormap[:, :, 0].reshape((1, -1))[0, mask]
-        elif len(colormap.shape) == 3 and format is 'gbr':
+        elif len(colormap.shape) == 3 and format == 'gbr':
             color = np.zeros((3, len(pts_3D[:, 0])))
             color[0, :] = colormap[:, :, 1].reshape((1, -1))[0, mask]
             color[1, :] = colormap[:, :, 0].reshape((1, -1))[0, mask]

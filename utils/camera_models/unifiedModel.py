@@ -96,7 +96,7 @@ class UnifiedModel(Camera):
 
         # TODO this is a fast implementation. It needs to be polished
         hm_points = self.homogeneous_normalization(points_3d)
-        px_points = np.round(np.dot(hm_points, self.camera_pinhole.K.T)).astype(np.int)
+        px_points = np.round(np.dot(hm_points, self.camera_pinhole.K.T)).astype(int)
 
         mask_zero = px_points >= 0
         mask_width = px_points[:, 0] < self.width - 1
@@ -159,9 +159,9 @@ class UnifiedModel(Camera):
         denominator = pcl[:, 2] + normPCL * self.eps_vector(len(pcl[:, 0]))
         hm_points = pcl[:, 0:2] / denominator[:, None]
         hm_points = np.hstack([hm_points, np.ones_like(hm_points)])[:, 0:3]
-        pxl_points = np.round(np.dot(hm_points, self.camera_pinhole.K.T)).astype(np.int)
+        pxl_points = np.round(np.dot(hm_points, self.camera_pinhole.K.T)).astype(int)
 
-        idx = np.dot(pxl_points, self.camera_pinhole.W.T).astype(np.int)
+        idx = np.dot(pxl_points, self.camera_pinhole.W.T).astype(int)
 
         return pxl_points, idx
 
@@ -237,7 +237,7 @@ class UnifiedModel(Camera):
         pts_px, idx = self.camera_pinhole.get_pxl_coords_by_image_mask(mask)
 
         pts_sphere = self.pxl2shifted_sphere(pts_px)
-        color = self.get_color_array(image).astype(np.float) / 255
+        color = self.get_color_array(image).astype(float) / 255
         if plot:
             plot_color_plc(pts_sphere, color)
         return pts_sphere, color

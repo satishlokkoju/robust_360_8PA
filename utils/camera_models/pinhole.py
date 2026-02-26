@@ -99,7 +99,7 @@ class Pinhole(Camera):
 
         self.W = np.array([1, self.width, 0]).reshape((1, 3))
 
-        self.zero_vector = np.zeros((4, 1)).astype(np.float)
+        self.zero_vector = np.zeros((4, 1)).astype(float)
         self.zero_vector[3, 0] = 1
 
         if self.width >= self.height:
@@ -118,7 +118,7 @@ class Pinhole(Camera):
         u = np.linspace(0, w - 1, w).astype(int)
         v = np.linspace(0, h - 1, h).astype(int)
         uu, vv = np.meshgrid(u, v)
-        self.deafult_pixel = np.vstack((uu.flatten(), vv.flatten(), np.ones((w * h,)))).astype(np.int)
+        self.deafult_pixel = np.vstack((uu.flatten(), vv.flatten(), np.ones((w * h,)))).astype(int)
         self.default_homogeneous = self.Kinv.dot(self.deafult_pixel)
 
     def get_focal(self):
@@ -131,7 +131,7 @@ class Pinhole(Camera):
         assert mask.shape == self.get_shape(), "{}".format(mask.shape)
         pts_px = np.array(np.where(mask))
         pts_px = np.vstack((pts_px[1, :], pts_px[0, :], np.ones((len(pts_px[1]),))))
-        idx = np.matmul(self.W, pts_px).astype(np.int)[0]
+        idx = np.matmul(self.W, pts_px).astype(int)[0]
 
         return pts_px.T, idx
 
@@ -143,7 +143,7 @@ class Pinhole(Camera):
                             pts_px[0, :],
                             np.ones((1, len(pts_px[1]))))).astype(int)
 
-        if len(colormap.shape) == 3 and format is 'rgb':
+        if len(colormap.shape) == 3 and format == 'rgb':
             color = np.zeros((3, len(pts_px[0, :])))
             color[0, :] = colormap[:, :, 2][pts_px[1, :], pts_px[0, :]]
             color[1, :] = colormap[:, :, 1][pts_px[1, :], pts_px[0, :]]
@@ -157,7 +157,7 @@ class Pinhole(Camera):
         pts_3D = np.vstack((pts_3D, np.ones((1, len(pts_3D[1])))))
 
         if idx_matching:
-            idx = np.where(np.reshape(mask, (mask.size)))[0].astype(np.int)
+            idx = np.where(np.reshape(mask, (mask.size)))[0].astype(int)
             return pts_3D, color, idx
         return pts_3D, color / 255
 
@@ -186,13 +186,13 @@ class Pinhole(Camera):
         """
 
         if norm:
-            type = np.float
+            type = float
 
         z = pcl[2, :]
         pts_hm = pcl[0:3, :] / z
         pts_px = (np.round(np.matmul(self.K, pts_hm)))
 
-        new_idx = np.matmul(self.W, pts_px).astype(np.int)[0]
+        new_idx = np.matmul(self.W, pts_px).astype(int)[0]
 
         mask_pcl = closest_pcl(pcl=pcl, idx=new_idx)
 
@@ -220,7 +220,7 @@ class Pinhole(Camera):
             new_image = new_image.reshape((self.height, self.width)).astype(type)
 
         if norm:
-            new_image = new_image.astype(np.float) / 255
+            new_image = new_image.astype(float) / 255
 
         if return_idxs and return_pixels_pos:
             return new_image.astype(type), idxs, pts_px
@@ -245,7 +245,7 @@ class Pinhole(Camera):
         pts_hm = pcl[0:3, :] / z
         pts_px = (np.round(np.dot(self.K, pts_hm)))
         if idx_matching:
-            new_idx = np.dot(self.W, pts_px).astype(np.int)
+            new_idx = np.dot(self.W, pts_px).astype(int)
 
             # mask_pcl = closest_pcl(pcl=pcl, idx=new_idx)
             mask_zero = pts_px >= 0
@@ -342,7 +342,7 @@ class Pinhole(Camera):
 
         colormap = np.zeros((self.width * self.height, 3))
 
-        idx = np.matmul(self.W, pts_px).astype(np.int)[0]
+        idx = np.matmul(self.W, pts_px).astype(int)[0]
 
         colormap[idx, 0] = r
         colormap[idx, 1] = g
@@ -397,7 +397,7 @@ class Pinhole(Camera):
         #     mk = depthmap > 0
         #     mask = mask * mk
 
-        mask = np.ones_like(depthmap).astype(np.bool)
+        mask = np.ones_like(depthmap).astype(bool)
         pts_px = np.array(np.where(mask))
         pts_px = np.vstack((pts_px[1, :], pts_px[0, :], np.ones((1, len(pts_px[1])))))
 
@@ -407,7 +407,7 @@ class Pinhole(Camera):
         mask_pcl = pts_3D[2, :] > 0
         pointcloud = pts_3D[:, mask_pcl]
         if idx_matching:
-            idx = np.where(np.reshape(mask, (-1)))[0].astype(np.int)
+            idx = np.where(np.reshape(mask, (-1)))[0].astype(int)
             return pts_3D, idx
 
         return pointcloud
@@ -423,7 +423,7 @@ class Pinhole(Camera):
         hm_coords = pcl[0:3, :] / pcl[2, :]
 
         # projection using camera matrix
-        img_coords = np.round(self.K.dot(hm_coords) - 0.5).astype(np.int)
+        img_coords = np.round(self.K.dot(hm_coords) - 0.5).astype(int)
         return img_coords
 
     @staticmethod
@@ -453,7 +453,7 @@ class Pinhole(Camera):
 
     def masking_idx(self, idx):
         unique, id, counts = np.unique(idx, return_counts=True, return_index=True)
-        mask = np.zeros_like(idx).astype(np.bool)
+        mask = np.zeros_like(idx).astype(bool)
         mask[id] = True
         return mask.reshape((-1), order='F')
 
